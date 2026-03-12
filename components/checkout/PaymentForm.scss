@@ -1,0 +1,82 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.payment-form {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-top: 30px;
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #222;
+  }
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  legend {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #444;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-size: 18px;
+    background-color: #fafafa;
+
+    &:hover {
+      border-color: #000;
+      background-color: #f5f5f5;
+    }
+
+    input[type="radio"] {
+      accent-color: #000;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+  }
+
+  /* Selected payment style */
+  label:has(input[type="radio"]:checked) {
+    border-color: #000;
+    background-color: #f0f0f0;
+    font-weight: 500;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@include mobile {
+  .payment-options {
+    flex-direction: column;
+  }
+
+  .card-row {
+    flex-direction: column;
+  }
+}

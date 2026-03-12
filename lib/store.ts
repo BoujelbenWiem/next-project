@@ -1,0 +1,19 @@
+
+import { configureStore } from "@reduxjs/toolkit";
+import cartReducer from "./slices/cartSlice";
+import uiReducer from "./slices/uiSlice";
+
+export const makeStore = () => {
+  return configureStore({
+    reducer: {
+      cart: cartReducer,
+      ui: uiReducer,
+    },
+    devTools: process.env.NODE_ENV !== 'production',
+  });
+};
+
+// Types
+export type AppStore = ReturnType<typeof makeStore>;
+export type RootState = ReturnType<AppStore['getState']>;
+export type AppDispatch = AppStore['dispatch'];

@@ -1,0 +1,33 @@
+// app/(shop)/product/[id]/product-details.scss
+@import '../../../../styles/variables';
+@import '../../../../styles/mixins';
+
+.product-details-page {
+  padding: 40px $spacing-4xl;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-lg;
+  }
+
+  @include tablet {
+    padding: $spacing-xl $spacing-2xl;
+  }
+
+  .product-main {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 60px;
+    align-items: stretch;
+
+    @include mobile {
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    @include tablet {
+      gap: 40px;
+    }
+  }
+}

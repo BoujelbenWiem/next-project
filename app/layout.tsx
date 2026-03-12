@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import {StoreProvider} from "@/lib/StoreProvidor";
+import Notification from "@/components/ui/notification";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import { Inter} from 'next/font/google'
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+
+// 1. Configurer la police (exemple avec Inter)
+const inter = Inter({
+  subsets: ['latin'],      // Caractères à charger
+  weight: ['400', '700'],  // Poids à inclure
+  display: 'swap',         // Améliore les performances
+  variable: '--font-inter',
+  fallback: ['system-ui', 'arial'],
 });
 
 export const metadata: Metadata = {
@@ -23,10 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
-      </body>
-    </html>
+    <StoreProvider>
+      <html lang="en" className={inter.className}>
+        <body>
+          {children}
+          <Notification />
+        </body>
+      </html>
+    </StoreProvider>
   );
 }

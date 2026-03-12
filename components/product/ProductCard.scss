@@ -1,0 +1,146 @@
+// components/product/ProductDetail.scss
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.product-card {
+  position: relative;
+  background: $white;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  transition: all $transition-fast;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    border-color: $primary-light;
+
+    .product-image img {
+      transform: scale(1.05);
+    }
+  }
+
+  // Badge de réduction
+  .discount-badge {
+    position: absolute;
+    top: $spacing-md;
+    left: $spacing-md;
+    background: $error;
+    color: $white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    z-index: 2;
+    box-shadow: $shadow-sm;
+  }
+
+  // Lien produit (toute la carte sauf bouton)
+  .product-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  // Conteneur image
+  .product-image {
+    position: relative;
+    
+    aspect-ratio: 1 / 1;
+    background: $gray-50;
+    overflow: hidden;
+
+    img {
+      transition: transform $transition-fast;
+      padding: $spacing-md;
+      max-width: 180px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+  }
+
+  // Informations produit
+  .product-info {
+    padding: $spacing-md $spacing-md $spacing-sm;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+
+  .product-name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-primary;
+    margin: 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.8em;
+
+    @include mobile {
+      font-size: $font-size-xs;
+    }
+  }
+
+  .product-reviews {
+    color: #f5a623;
+    font-size: $font-size-xs;
+    letter-spacing: 2px;
+    margin: $spacing-xs 0;
+  }
+
+  .product-prices {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-top: auto;
+  }
+
+  .discounted-price {
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+    color: $primary-color;
+
+    @include mobile {
+      font-size: $font-size-sm;
+    }
+  }
+
+  .original-price {
+    font-size: $font-size-xs;
+    text-decoration: line-through;
+    color: $text-light;
+  }
+}
+
+// Version preview (pour Recently Viewed, etc.)
+.product-list-preview {
+  .product-card {
+    .product-image img {
+      padding: $spacing-md;
+    }
+
+    .product-info {
+      padding: $spacing-sm;
+    }
+
+    .product-name {
+      font-size: $font-size-xs;
+    }
+
+    .discounted-price {
+      font-size: $font-size-sm;
+    }
+  }
+}

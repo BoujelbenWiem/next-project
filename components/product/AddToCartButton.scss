@@ -1,0 +1,93 @@
+// components/product/AddToCartButton.scss
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.add-to-cart-btn {
+  width: calc(100% - $spacing-md * 2);
+  margin: 0 $spacing-md $spacing-md;
+  padding: $spacing-sm;
+  background-color: $primary-color;
+  color: $white;
+  border: none;
+  border-radius: $border-radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-fast;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+
+  .product-card:hover & {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: darken($primary-color, 10%);
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: $gray-400;
+  }
+
+  // Effet de ripple au clic (optionnel)
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+  }
+
+  &:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+  }
+
+  @include mobile {
+    font-size: $font-size-xs;
+    padding: $spacing-xs;
+    margin: 0 $spacing-sm $spacing-sm;
+    width: calc(100% - $spacing-sm * 2);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+// Version pour les cartes en mode preview
+.product-card.preview-mode {
+  .add-to-cart-btn {
+    font-size: $font-size-xs;
+    padding: $spacing-xs;
+  }
+}

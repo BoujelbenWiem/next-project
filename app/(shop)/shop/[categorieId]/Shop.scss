@@ -1,0 +1,22 @@
+.shop-page {
+  max-width: 1200px;
+  margin:  auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.category-header {
+  font-size: 36px;
+  font-weight: 800;
+  color: #004aad;
+  text-align: center;
+  margin-bottom: 18px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 8px rgba(0,74,173,0.12);
+  padding: 12px 0;
+ 
+  background: linear-gradient(90deg, #e3eaff 0%, #f9fafb 100%);
+  border-radius: 8px 8px 0 0;
+}
