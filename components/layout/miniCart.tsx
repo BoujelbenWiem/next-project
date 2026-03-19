@@ -15,7 +15,7 @@ const MiniCart = () => {
     return (
         <div className="mini-cart"  onClick={() => router.push('/cart')}> 
          {cartItemCount > 0 && <span className="mini-cart__total">${cartTotal.toFixed(2)}</span>}
-            <span className="mini-cart__icon"><MdShoppingCart /></span>
+            <span className="mini-cart__total"><MdShoppingCart /></span>
 
             <span className="mini-cart__badge">
           {cartItemCount}

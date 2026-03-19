@@ -1,4 +1,3 @@
-// app/(shop)/product/[id]/page.tsx
 import type { Product } from "@/modals/Product";
 import { getProductById } from "@/services/products.service";
 import BreadCrumb from "@/components/product/breadCrumb";

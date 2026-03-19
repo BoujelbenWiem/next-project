@@ -1,4 +1,3 @@
-// components/product/ProductInfo.tsx
 import { Product } from "@/modals/Product";
 import Image from "next/image";
 import Quantity from "./quantity";
@@ -12,9 +11,9 @@ export default function ProductInfo({ product }: { product: Product }) {
 
     return (
         <div className="product-info">
-            {/* ✅ Structure en 2 colonnes : image à gauche, infos à droite */}
+           
             <div className="product-info__grid">
-                {/* Colonne gauche - Image */}
+               
                 <div className="product-info__image-col">
                     <div className="product-info__image-container">
                         <Image
@@ -28,7 +27,6 @@ export default function ProductInfo({ product }: { product: Product }) {
                     </div>
                 </div>
 
-                {/* Colonne droite - Informations */}
                 <div className="product-info__details-col">
                     <h1 className="product-info__title">{product.name}</h1>
 

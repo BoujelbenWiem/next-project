@@ -1,0 +1,175 @@
+// app/error.scss
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.error-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+  background: linear-gradient(135deg, $gray-50 0%, $white 100%);
+ 
+  @include mobile {
+    padding: $spacing-lg;
+  }
+}
+
+.error-content {
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  background: $white;
+  padding: $spacing-3xl;
+  border-radius: $border-radius-xl;
+  box-shadow: $shadow-xl;
+  border: 1px solid $gray-200;
+  animation: slideUp 0.5s ease;
+
+  @include mobile {
+    padding: $spacing-xl;
+  }
+
+  h1 {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: $spacing-lg;
+    position: relative;
+
+    &::before {
+      content: '⚠️';
+      display: block;
+      font-size: 4rem;
+      margin-bottom: $spacing-md;
+      animation: shake 0.5s ease;
+    }
+
+    @include mobile {
+      font-size: $font-size-xl;
+    }
+  }
+
+  .error-message {
+    font-size: $font-size-md;
+    color: $error;
+    background: $error-light;
+    padding: $spacing-md $spacing-lg;
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-xl;
+    border: 1px solid rgba($error, 0.2);
+    word-break: break-word;
+    font-family: $font-family-mono;
+
+    @include mobile {
+      font-size: $font-size-sm;
+      padding: $spacing-sm $spacing-md;
+    }
+  }
+
+  .error-actions {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: center;
+
+    @include mobile {
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: $spacing-sm $spacing-xl;
+    border-radius: $border-radius-md;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    transition: all $transition-fast;
+    text-decoration: none;
+    border: none;
+    min-width: 140px;
+
+    @include mobile {
+      width: 100%;
+      padding: $spacing-sm $spacing-lg;
+      font-size: $font-size-sm;
+    }
+  }
+
+  .btn-primary {
+    background: $primary-color;
+    color: $white;
+
+    &:hover {
+      background: darken($primary-color, 10%);
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .btn-secondary {
+    background: $white;
+    color: $primary-color;
+    border: 2px solid $primary-color;
+
+    &:hover {
+      background: $primary-light;
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // Code d'erreur (optionnel)
+  .error-code {
+    font-size: $font-size-xs;
+    color: $text-light;
+    margin-top: $spacing-xl;
+    padding-top: $spacing-md;
+    border-top: 1px solid $gray-200;
+    font-family: $font-family-mono;
+  }
+}
+
+// Animations
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+// Version avec illustration SVG (optionnel)
+.error-content {
+  .error-illustration {
+    margin-bottom: $spacing-xl;
+    
+    svg {
+      width: 120px;
+      height: 120px;
+      color: $error;
+      
+      @include mobile {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  }
+}

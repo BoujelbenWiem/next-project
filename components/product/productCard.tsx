@@ -48,7 +48,7 @@ const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
         </div>
       </Link>
 
-      {/* ✅ CSR - Bouton Add to Cart séparé */}
+     
       <AddToCartButton product={product} />
     </div>
   );

@@ -1,4 +1,4 @@
-// lib/validation.ts
+
 import type { Customer } from '@/modals/Customer';
 
 function isInvalidText(text?: string) {

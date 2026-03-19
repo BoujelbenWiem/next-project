@@ -7,9 +7,9 @@ import './Home.scss'
 function HomePage() {
   return (
     <div className="home-page">
-      <Suspense fallback={<div className="loading-placeholder">Loading...</div>}>
+      
          <Caroussel />
-      </Suspense>
+      
       <Suspense fallback={<div className="loading-placeholder">Loading...</div>}>
         <TopSeller />
       </Suspense>

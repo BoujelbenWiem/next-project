@@ -1,4 +1,3 @@
-// lib/slices/cartSlice.ts
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { Cart } from "../../modals/Cart";
 import { getCartById, createCart, updateCart, deleteCart, createOrder } from "../../services/carts.service";
@@ -25,14 +24,13 @@ const calculateTotals = (items: Cart["items"]) => {
   };
 };
 
-// ✅ Adapté pour Next.js (pas de localStorage direct)
+
 export const syncCart = createAsyncThunk(
   "cart/syncCart",
   async (_, { getState }) => {
     const state = getState() as { cart: Cart };
     const cart = state.cart;
     
-    // ✅ Utilisation d'un cookie ou localStorage côté client uniquement
     const cartId = typeof window !== 'undefined' ? localStorage.getItem("cartId") : null;
 
     if (!cartId) {
@@ -110,7 +108,6 @@ export const confirmOrder = createAsyncThunk(
   }
 );
 
-// ✅ État initial sans accès direct à localStorage
 const initialCartState: Cart = {
   id: "",
   total: 0,
@@ -173,7 +170,6 @@ const cartSlice = createSlice({
       return { ...initialCartState };
     },
 
-    // ✅ Nouvelle action pour hydrater depuis localStorage
     hydrateCart(state, action) {
       return { ...state, ...action.payload };
     },

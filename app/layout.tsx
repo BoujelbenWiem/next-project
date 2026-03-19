@@ -6,11 +6,11 @@ import Notification from "@/components/ui/notification";
 import { Inter} from 'next/font/google'
 
 
-// 1. Configurer la police (exemple avec Inter)
+
 const inter = Inter({
-  subsets: ['latin'],      // Caractères à charger
-  weight: ['400', '700'],  // Poids à inclure
-  display: 'swap',         // Améliore les performances
+  subsets: ['latin'],      
+  weight: ['400', '700'],  
+  display: 'swap',         
   variable: '--font-inter',
   fallback: ['system-ui', 'arial'],
 });

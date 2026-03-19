@@ -1,26 +1,23 @@
-
+// components/layout/Header.tsx
 import './Header.scss';
+import { Suspense } from 'react';
 import SearchBar from "./searchBar";
 import MiniCart from "./miniCart";
 import Logo from "./logo";
-import { Suspense } from 'react';
 
 function Header() {
   return (
     <header className="header">
-      <div className="header__logo">
-        <Logo />
-      </div>
-      <Suspense fallback={<div className="loading-placeholder">Loading...</div>}>
-      <div className="header__search">
-        <SearchBar  />
-      </div>
+      <Logo />
+      
+      {/* ✅ Suspense requis pour useSearchParams */}
+      <Suspense fallback={<div className="search-placeholder" />}>
+        <SearchBar />
       </Suspense>
 
-      <Suspense fallback={<div className="loading-placeholder">Loading...</div>}>
-      <div className="header__cart">
-        <MiniCart/>
-      </div>
+      {/* ✅ Suspense aussi pour MiniCart si il utilise useSearchParams */}
+      <Suspense fallback={<div className="cart-placeholder" />}>
+        <MiniCart />
       </Suspense>
     </header>
   );

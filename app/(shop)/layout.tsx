@@ -14,14 +14,14 @@ async function ShopLayout({
   const categories: Category[] = await getCategories();
 
   return (
-    <div>
+    <>
       <Header />
       <Navbar categories={categories} />
       
       {children}
       <Footer categories={categories} />
 
-    </div>
+    </>
   );
 }
 

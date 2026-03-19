@@ -1,4 +1,3 @@
-// lib/slices/uiSlice.ts
 import { createSlice } from "@reduxjs/toolkit";
 
 interface Notification {

@@ -13,7 +13,7 @@ export default function TopSeller() {
                     const data = await getTopSellers();
                     setTopSellers(data);
                 } catch (error) {
-                    console.error('Error fetching top sellers:', error);
+                    throw new Error('Failed to fetch top sellers');
                 }
             }
             fetchTopSellers();
